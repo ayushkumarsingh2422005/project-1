@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<input type="text" id="name" placeholder="Username"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<script>
+async function login() {
+    const name = document.getElementById("name").value;
+    const password = document.getElementById("password").value;
+
+    const res = await fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, password })
+    });
+
+    const data = await res.json();
+
+    if (data.token) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("username", name);
+        window.location.href = `C:/Users/NIT/Desktop/cse lab/day25/frontend/profile.html`;
+    } else {
+        document.getElementById("msg").innerText = data.message || data.error;
+    }
+}
+</script>
+
+</body>
+</html>

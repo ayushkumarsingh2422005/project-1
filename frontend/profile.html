@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+
+<h2>Profile</h2>
+
+<button onclick="loadProfile()">Load Profile</button>
+
+<p id="profile"></p>
+
+<hr>
+
+<h3>Update Profile</h3>
+
+<input type="text" id="newUsername" placeholder="New Username"><br><br>
+<input type="password" id="newPassword" placeholder="New Password"><br><br>
+
+<button onclick="updateProfile()">Update</button>
+
+<p id="msg"></p>
+
+<script>
+const username = localStorage.getItem("username");
+const token = localStorage.getItem("token");
+
+async function loadProfile() {
+    const res = await fetch(`http://localhost:3000/profile/${username}`);
+    const data = await res.json();
+
+    if (data.data) {
+        document.getElementById("profile").innerHTML =
+            "Username: " + data.data.username +
+            "<br>Password: " + data.data.password;
+    } else {
+        document.getElementById("profile").innerText =
+            data.message || data.error;
+    }
+}
+
+async function updateProfile() {
+    const username = document.getElementById("newUsername").value;
+    const password = document.getElementById("newPassword").value;
+
+    const res = await fetch(`http://localhost:3000/profile/${localStorage.getItem("username")}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+            username,
+            password
+        })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("msg").innerText =
+        data.message || data.error;
+
+    if (data.message) {
+        localStorage.setItem("username", username);
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+</head>
+<body>
+
+<h2>Signup</h2>
+
+<input type="text" id="name" placeholder="Username"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="signup()">Signup</button>
+
+<p id="msg"></p>
+
+<script>
+async function signup() {
+    const name = document.getElementById("name").value;
+    const password = document.getElementById("password").value;
+
+    const res = await fetch("http://localhost:3000/signup", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, password })
+    });
+
+    const data = await res.json();
+    document.getElementById("msg").innerText = data.message || data.error;
+}
+</script>
+
+</body>
+</html>
